@@ -1,103 +1,264 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
+
+export default function LandingPage() {
+  const router = useRouter();
+
+  const [isHovered, setIsHovered] = useState(false);
+  const features = [
+    "Real-time attendance tracking",
+    "Automated reports",
+    "Seamless integration",
+    "Secure & reliable"
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="relative min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 flex flex-col items-center justify-center overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(8)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full bg-white/5"
+            style={{
+              width: Math.random() * 300 + 100,
+              height: Math.random() * 300 + 100,
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              x: [0, (Math.random() - 0.5) * 50],
+              y: [0, (Math.random() - 0.5) * 50],
+              rotate: [0, 360],
+            }}
+            transition={{
+              duration: 20 + Math.random() * 20,
+              repeat: Infinity,
+              repeatType: "reverse",
+              ease: "easeInOut"
+            }}
+          />
+        ))}
+      </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      {/* Animated glowing circles */}
+      <motion.div
+        className="absolute w-[600px] h-[600px] bg-purple-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 -top-20 -left-20"
+        animate={{ 
+          scale: [1, 1.1, 1],
+          x: [0, 10, 0],
+          y: [0, 10, 0]
+        }}
+        transition={{ 
+          duration: 8, 
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+      <motion.div
+        className="absolute w-[600px] h-[600px] bg-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 top-40 -right-20"
+        animate={{ 
+          scale: [1, 1.15, 1],
+          x: [0, -10, 0],
+          y: [0, -10, 0]
+        }}
+        transition={{ 
+          duration: 10, 
+          repeat: Infinity, 
+          delay: 1,
+          ease: "easeInOut"
+        }}
+      />
+
+      {/* Main content */}
+      <motion.div
+        className="relative z-10 text-center max-w-4xl px-6"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <motion.div 
+          className="inline-block mb-6 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm font-medium"
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+        >
+          🚀 Now with AI-Powered Analytics
+        </motion.div>
+
+        <motion.h1
+          className="text-5xl sm:text-7xl font-extrabold bg-gradient-to-r from-purple-400 via-pink-500 to-yellow-300 bg-clip-text text-transparent drop-shadow-lg"
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          Transform Attendance into <br /> 
+          <motion.span 
+            className="inline-block mt-2"
+            animate={{
+              backgroundPosition: ['0% center', '200% center'],
+            }}
+            transition={{
+              duration: 5,
+              ease: "linear",
+              repeat: Infinity,
+              repeatType: "reverse"
+            }}
+            style={{
+              background: 'linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b, #8b5cf6)',
+              backgroundSize: '200% auto',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              textFillColor: 'transparent',
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+            a Seamless Experience
+          </motion.span>
+        </motion.h1>
+
+        <motion.p
+          className="text-gray-300 mt-6 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+        >
+          Smart, Fast, and Reliable — Manage your students and employees with elegance and accuracy.
+        </motion.p>
+
+        <motion.div 
+          className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+        >
+          {features.map((feature, index) => (
+            <motion.div 
+              key={index}
+              className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+              whileHover={{ scale: 1.05 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7 + (index * 0.1) }}
+            >
+              <FiCheckCircle className="text-green-400" />
+              {feature}
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Buttons */}
+        <motion.div
+          className="flex flex-col sm:flex-row justify-center gap-6 mt-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 0.8 }}
+        >
+          <motion.button
+            onClick={() => router.push("/dashboard/login")}
+            onHoverStart={() => setIsHovered(true)}
+            onHoverEnd={() => setIsHovered(false)}
+            className="group relative px-8 py-4 rounded-full bg-yellow-400 text-black font-semibold overflow-hidden transition-all duration-500"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ 
+              opacity: 1, 
+              x: 0,
+              background: [
+                'linear-gradient(90deg, #fcd34d 0%, #fbbf24 100%)',
+                'linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%)',
+                'linear-gradient(90deg, #f59e0b 0%, #fcd34d 100%)',
+              ],
+              backgroundSize: '200% 200%',
+            }}
+            transition={{ 
+              delay: 1.2,
+              duration: 0.8,
+              background: {
+                duration: 8,
+                repeat: Infinity,
+                ease: "linear"
+              }
+            }}
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0 10px 25px -5px rgba(245, 158, 11, 0.4), 0 10px 10px -5px rgba(245, 158, 11, 0.2)",
+            }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <span className="relative z-10 flex items-center gap-2 ">
+              Get Started
+              <motion.span
+                animate={{ x: isHovered ? 5 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <FiArrowRight />
+              </motion.span>
+            </span>
+            <motion.span 
+              className="absolute inset-0 bg-white/10 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500"
+              initial={{ scale: 0 }}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </motion.button>
+
+          <motion.button
+            onClick={() => router.push("/dashboard/signup")}
+            className="group relative px-8 py-4 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold overflow-hidden"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ 
+              opacity: 1, 
+              x: 0,
+              background: [
+                'linear-gradient(90deg, #3b82f6 0%, #2563eb 100%)',
+                'linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%)',
+                'linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%)',
+              ],
+              backgroundSize: '200% 200%',
+            }}
+            transition={{ 
+              delay: 1.4,
+              duration: 0.8,
+              background: {
+                duration: 8,
+                repeat: Infinity,
+                ease: "linear"
+              }
+            }}
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0 10px 25px -5px rgba(59, 130, 246, 0.4), 0 10px 10px -5px rgba(59, 130, 246, 0.2)",
+            }}
+            whileTap={{ scale: 0.98 }}
           >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+            <span className="relative z-10 flex items-center gap-2">
+              Create Account
+              <motion.span
+                animate={{ x: isHovered ? 5 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <FiArrowRight />
+              </motion.span>
+            </span>
+            <motion.span 
+              className="absolute inset-0 bg-white/10 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500"
+              initial={{ scale: 0 }}
+            />
+          </motion.button>
+        </motion.div>
+      </motion.div>
+
+      {/* Footer */}
+      <motion.footer
+        className="absolute bottom-0 text-gray-500 text-sm"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 0.6 }}
+      >
+        © {new Date().getFullYear()} AttendEase. All rights reserved.
+      </motion.footer>
     </div>
   );
 }

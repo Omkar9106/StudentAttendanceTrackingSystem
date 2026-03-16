@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow all read/write for development
+    match /{document=**} {
+      allow read, write: if true;
+    }
+    
+    // Future production rules (commented out for now)
+    /*
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    match /students/{studentId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+    
+    match /attendance/{attendanceId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && request.resource.data.status in ['present', 'absent', 'late'];
+      allow delete: if false;
+    }
+    */
+  }
+}
+et me check the 
+processStudentId
+ function in the 
+TakeAttendancePage
+ component to identify the issue with the attendance functionality.
+
+Let me check the 
+markAttendance
+ function in 
+firebase.js
+ to identify any potential issues with the attendance functionality.
+
+I've identified a few potential issues with the attendance functionality. Let's fix them:
+
+First, let's update the 
+markAttendance
+ function to handle cases where the student document doesn't exist:
