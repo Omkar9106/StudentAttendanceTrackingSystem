@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { PlusIcon, PencilIcon, TrashIcon, QrCodeIcon, EnvelopeIcon, ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 import { QRCodeSVG } from 'qrcode.react';
-import { v4 as uuidv4 } from 'uuid';
 import emailjs from '@emailjs/browser';
 
 export default function EditPage() {
@@ -114,7 +113,7 @@ export default function EditPage() {
       // Add new student
       const newStudent = {
         ...currentStudent,
-        id: uuidv4()
+        id: crypto.randomUUID()
       };
       setStudents([...students, newStudent]);
     }
